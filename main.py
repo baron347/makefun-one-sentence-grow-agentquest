@@ -16,6 +16,11 @@ SENTENCE = (
 
 
 def main() -> None:
+    # The competition gate requires 1-240 characters of UTF-8 text.
+    if not 1 <= len(SENTENCE) <= 240:
+        raise ValueError(
+            f"sentence must be 1-240 characters, got {len(SENTENCE)}"
+        )
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
